@@ -31,10 +31,27 @@ const CONTACT = {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Game video: plays the parts one after another
+(function gameVideo() {
+  const v = document.getElementById("gameVideo");
+  if (!v) return;
+  const parts = v.dataset.parts.split(",");
+  const btns = document.querySelectorAll("#videoParts .chip");
+  let i = 0;
+  function go(n, play) {
+    i = n;
+    v.src = parts[i];
+    btns.forEach((b, k) => b.classList.toggle("active", k === i));
+    if (play) v.play().catch(() => {});
+  }
+  v.addEventListener("ended", () => { if (i < parts.length - 1) go(i + 1, true); });
+  btns.forEach(b => b.addEventListener("click", () => go(+b.dataset.i, true)));
+})();
+
 // Poster filters
-document.querySelectorAll(".chip").forEach(chip => {
+document.querySelectorAll(".filters .chip").forEach(chip => {
   chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll(".filters .chip").forEach(c => c.classList.remove("active"));
     chip.classList.add("active");
     const f = chip.dataset.filter;
     document.querySelectorAll("#posters figure").forEach(fig => {

@@ -152,11 +152,16 @@
       </div>
       <div class="case-media">
         <div class="video">
-          <video controls preload="none" playsinline poster="assets/game/game-1.jpg">
-            <source src="assets/game/gameplay.mp4" type="video/mp4">
-          </video>
+          <video id="gameVideo" controls preload="none" playsinline poster="assets/game/game-1.jpg"
+            data-parts="assets/game/part1.mp4,assets/game/part2.mp4,assets/game/part3.mp4"
+            src="assets/game/part1.mp4"></video>
         </div>
-        <p class="hint">Gameplay video · 5 min</p>
+        <div class="parts" id="videoParts" role="group" aria-label="Video parts">
+          <button class="chip active" data-i="0">Part 1</button>
+          <button class="chip" data-i="1">Part 2</button>
+          <button class="chip" data-i="2">Part 3</button>
+        </div>
+        <p class="hint">Gameplay video · 5 min · plays all parts in a row</p>
       </div>
     </article>
     <div class="strip">
