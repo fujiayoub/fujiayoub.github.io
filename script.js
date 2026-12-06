@@ -1,7 +1,8 @@
 // ===== EDIT YOUR CONTACT LINKS HERE =====
 // Leave a value empty ("") to hide that button.
 const CONTACT = {
-  email: "",      // e.g. "you@example.com"
+  email: "mannainourhouda@gmail.com",
+  phone: "+216 21 708 713",
   linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
   instagram: "",  // e.g. "https://instagram.com/your-name"
   behance: "",    // e.g. "https://www.behance.net/your-name"
@@ -12,7 +13,8 @@ const CONTACT = {
 (function contact() {
   const box = document.getElementById("contactLinks");
   const items = [
-    ["email", "Email me", v => "mailto:" + v],
+    ["email", "mannainourhouda@gmail.com", v => "mailto:" + v],
+    ["phone", "+216 21 708 713", v => "tel:" + v.replace(/\s/g, "")],
     ["linkedin", "LinkedIn", v => v],
     ["instagram", "Instagram", v => v],
     ["behance", "Behance", v => v],
@@ -24,12 +26,10 @@ const CONTACT = {
     a.className = "btn" + (i === 0 ? " primary" : "");
     a.href = href(CONTACT[key]);
     a.textContent = label;
-    if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+    if (key !== "email" && key !== "phone") { a.target = "_blank"; a.rel = "noopener"; }
     box.appendChild(a);
   });
 })();
-
-document.getElementById("year").textContent = new Date().getFullYear();
 
 // Game video: plays the parts one after another
 (function gameVideo() {
