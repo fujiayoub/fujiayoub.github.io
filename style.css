@@ -205,7 +205,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4
   .browser-scroll { height: 380px; }
 }
 @media (max-width: 560px) {
-  .nav-links a:nth-child(-n+4) { display: none; }
+  .nav-links a:not(:last-child) { display: none; }
   .strip { grid-template-columns: 1fr 1fr; }
   .strip img:last-child { grid-column: span 2; }
   .phone { border-width: 4px; border-radius: 18px; }
